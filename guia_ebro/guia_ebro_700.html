@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía Rápida — EBRO s700</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap');
+
+:root {
+  --red: #D42B2B;
+  --dark: #0F0F0F;
+  --mid: #161616;
+  --surface: #202020;
+  --surface2: #2a2a2a;
+  --border: #2e2e2e;
+  --text: #E8E8E0;
+  --muted: #777;
+  --yellow: #F5C518;
+  --green: #3ECF5A;
+  --blue: #4A9EFF;
+  --nav-h: 52px;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--dark);
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── NAV ── */
+#nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--nav-h);
+  background: rgba(22,22,22,0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 0;
+  z-index: 200;
+  padding: 0 1.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+#nav::-webkit-scrollbar { display: none; }
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  white-space: nowrap;
+  margin-right: 1.5rem;
+  flex-shrink: 0;
+}
+.nav-logo span { color: var(--text); }
+
+.nav-links {
+  display: flex;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.nav-links a {
+  text-decoration: none;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0.35rem 0.65rem;
+  border-radius: 4px;
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.nav-links a:hover { color: var(--text); background: var(--surface); }
+.nav-links a.active { color: var(--red); background: rgba(212,43,43,0.1); }
+
+/* ── LAYOUT ── */
+body { padding-top: var(--nav-h); }
+
+/* ── HERO ── */
+.hero {
+  background: var(--mid);
+  border-bottom: 3px solid var(--red);
+  padding: 3.5rem 2.5rem 2.5rem;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2rem;
+  align-items: end;
+}
+.hero-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--red);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+.hero h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  letter-spacing: 0.04em;
+  line-height: 0.88;
+  color: var(--text);
+}
+.hero h1 em { color: var(--red); font-style: normal; }
+.hero p { color: var(--muted); font-size: 0.88rem; margin-top: 1rem; max-width: 480px; }
+.hero-meta {
+  text-align: right;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  color: var(--muted);
+  line-height: 2.2;
+}
+.hero-meta strong { color: var(--text); display: block; font-size: 1.1rem; font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.05em; }
+
+/* ── SECTIONS ── */
+.section {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 4rem 2rem 2rem;
+  scroll-margin-top: calc(var(--nav-h) + 12px);
+}
+
+.section + .section {
+  border-top: 1px solid var(--border);
+  padding-top: 4rem;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 0.07em;
+  color: var(--text);
+  border-left: 3px solid var(--red);
+  padding-left: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.subsection-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--red);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin: 1.75rem 0 0.85rem;
+}
+
+/* ── CARDS ── */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(272px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.2rem 1.3rem;
+  transition: border-color 0.2s, transform 0.2s;
+}
+.card:hover { border-color: rgba(212,43,43,0.45); transform: translateY(-2px); }
+.card-icon { font-size: 1.7rem; margin-bottom: 0.7rem; }
+.card h3 {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+.card p, .card li { font-size: 0.83rem; color: var(--muted); line-height: 1.7; }
+.card ul { list-style: none; padding: 0; }
+.card li::before { content: '— '; color: var(--red); }
+
+/* ── ALERTS ── */
+.alert {
+  border-radius: 6px;
+  padding: 0.9rem 1.1rem;
+  margin: 1rem 0;
+  font-size: 0.83rem;
+  border-left: 3px solid;
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+}
+.alert-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.15rem; }
+.alert.warning  { background: rgba(212,43,43,0.07);  border-color: var(--red);    color: #ffb3b3; }
+.alert.caution  { background: rgba(245,197,24,0.07);  border-color: var(--yellow); color: #f5e08a; }
+.alert.info     { background: rgba(74,158,255,0.06);  border-color: var(--blue);   color: #a8d4ff; }
+.alert.success  { background: rgba(62,207,90,0.06);   border-color: var(--green);  color: #a3f0b5; }
+
+/* ── STEPS ── */
+.steps { margin: 1rem 0; }
+.step {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.9rem;
+  border-bottom: 1px solid var(--border);
+}
+.step:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+.step-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--red);
+  color: #fff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.85rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.1rem;
+}
+.step-content h4 { font-size: 0.83rem; font-weight: 600; color: var(--text); margin-bottom: 0.2rem; }
+.step-content p  { font-size: 0.82rem; color: var(--muted); }
+
+/* ── TABLE ── */
+table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin: 0.75rem 0; }
+th {
+  background: var(--surface);
+  color: var(--red);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.7rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--border);
+}
+td {
+  padding: 0.6rem 1rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  vertical-align: top;
+}
+tr:hover td { background: rgba(255,255,255,0.015); }
+td:first-child { color: var(--text); font-weight: 500; }
+
+/* ── BADGE ── */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.badge-opt { background: rgba(74,158,255,0.13); color: #4a9eff; }
+
+/* ── TWO COL ── */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 1.5rem; }
+
+/* ── RODAJE ── */
+.rodaje-bar {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 0.7rem;
+}
+.rodaje-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.45rem; }
+.rodaje-header span { font-size: 0.78rem; font-weight: 600; color: var(--text); }
+.rodaje-km { font-family: 'Bebas Neue', sans-serif; font-size: 1rem; color: var(--yellow); }
+.progress { height: 5px; background: var(--border); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--red), var(--yellow)); }
+.rodaje-desc { font-size: 0.78rem; color: var(--muted); margin-top: 0.35rem; }
+
+hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+
+/* ── SCROLL PROGRESS BAR ── */
+#progress-bar {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  height: 2px;
+  background: var(--red);
+  z-index: 300;
+  width: 0%;
+  transition: width 0.1s linear;
+}
+
+@media (max-width: 640px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-meta { text-align: left; }
+  .two-col { grid-template-columns: 1fr; }
+  .section { padding: 3rem 1.25rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+
+<nav id="nav">
+  <div class="nav-logo">EBRO <span>s700</span></div>
+  <div class="nav-links">
+    <a href="#inicio"          class="active">Inicio</a>
+    <a href="#antes">Antes de salir</a>
+    <a href="#interior">Interior</a>
+    <a href="#conduccion">Conducción</a>
+    <a href="#asistencias">Asistencias</a>
+    <a href="#emergencias">Emergencias</a>
+    <a href="#mantenimiento">Mantenimiento</a>
+    <a href="#specs">Specs</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div>
+    <div class="hero-tag">Manual de Usuario · Diciembre 2024</div>
+    <h1>GUÍA<br><em>RÁPIDA</em></h1>
+    <p>302 páginas del Manual EBRO s700 resumidas en un formato claro y navegable. Desplázate o usa los enlaces del menú.</p>
+  </div>
+  <div class="hero-meta">
+    <strong>302</strong> páginas
+    <strong>8</strong> capítulos
+    <strong>2024</strong> edición
+  </div>
+</div>
+
+<!-- ═══ INICIO ═══ -->
+<section class="section" id="inicio">
+  <div class="section-title">Visión general</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">📖</div>
+      <h3>Cómo usar el manual</h3>
+      <ul>
+        <li>Tabla de contenido → capítulo exacto</li>
+        <li>Índice de imagen → si no sabes el nombre del componente</li>
+        <li>Índice alfabético → búsqueda rápida</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">⚠️</div>
+      <h3>Símbolos importantes</h3>
+      <ul>
+        <li><strong style="color:#D42B2B">ADVERTENCIA</strong> — riesgo de lesión o muerte</li>
+        <li><strong style="color:#F5C518">PRECAUCIÓN</strong> — posible daño al vehículo</li>
+        <li><strong style="color:#3ECF5A">MEDIO AMBIENTE</strong> — residuos regulados</li>
+        <li><strong style="color:#4A9EFF">LECTURA</strong> — consultar manual antes</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔐</div>
+      <h3>Ciberseguridad</h3>
+      <ul>
+        <li>Instala actualizaciones de software a tiempo</li>
+        <li>Al vender o desguazar: borra todos los datos personales</li>
+        <li>El soporte de ciberseguridad puede terminar en algún momento</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-title" style="margin-top:2.5rem">Período de rodaje — 3.000 km</div>
+  <p style="color:var(--muted);font-size:0.84rem;margin-bottom:1rem">El vehículo nuevo necesita adaptación. Respetar estas fases alarga la vida del motor.</p>
+
+  <div class="rodaje-bar">
+    <div class="rodaje-header"><span>0 – 1.000 km · Fase inicial</span><span class="rodaje-km">100 km/h máx.</span></div>
+    <div class="progress"><div class="progress-fill" style="width:33%"></div></div>
+    <div class="rodaje-desc">No superes 100 km/h. Prohíbe velocidad máxima en cualquier marcha.</div>
+  </div>
+  <div class="rodaje-bar">
+    <div class="rodaje-header"><span>1.000 – 1.500 km · Fase intermedia</span><span class="rodaje-km">Gradual</span></div>
+    <div class="progress"><div class="progress-fill" style="width:50%"></div></div>
+    <div class="rodaje-desc">Sube velocidad y RPM de forma progresiva hasta el máximo permitido.</div>
+  </div>
+  <div class="rodaje-bar">
+    <div class="rodaje-header"><span>Tras 3.000 km · Rodaje completo</span><span class="rodaje-km">6.000 RPM</span></div>
+    <div class="progress"><div class="progress-fill" style="width:100%"></div></div>
+    <div class="rodaje-desc">Conducción normal. Cambia a marcha alta antes de la zona roja del tacómetro.</div>
+  </div>
+
+  <div class="alert caution" style="margin-top:1rem">
+    <span class="alert-icon">⚠️</span>
+    <div>Los <strong>primeros 100 km</strong> los neumáticos no dan máxima adherencia. Los <strong>primeros 200 km</strong> los frenos pueden ser algo menos efectivos hasta que se asientan.</div>
+  </div>
+</section>
+
+<!-- ═══ ANTES DE SALIR ═══ -->
+<section class="section" id="antes">
+  <div class="section-title">Antes de salir</div>
+
+  <div class="alert info">
+    <span class="alert-icon">💡</span>
+    <div>Unos minutos de revisión pueden evitarte problemas en carretera. Especialmente importante en viajes largos o tras mucho tiempo parado.</div>
+  </div>
+
+  <div class="subsection-title">Exterior</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Neumáticos</h4><p>Comprueba la presión con manómetro. Busca cortes o desgaste, incluyendo la rueda de repuesto.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Pernos de rueda</h4><p>Ninguno debe faltar ni estar suelto.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Fugas bajo el coche</h4><p>Manchas de combustible, aceite o refrigerante son señal de problema. El agua del aire acondicionado es normal.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Luces</h4><p>Faros, luces de freno, antiniebla e intermitentes deben funcionar.</p></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-content"><h4>Rejillas del parabrisas</h4><p>Retira nieve, hojas u obstrucciones de las rejillas de entrada delante del parabrisas.</p></div></div>
+  </div>
+
+  <div class="subsection-title">Interior</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Cinturones de seguridad</h4><p>Hebillas que enganchen bien, sin desgaste ni deshilachado.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Cuadro de instrumentos</h4><p>Sin testigos de avería encendidos.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Freno de pie</h4><p>El pedal debe tener recorrido suficiente.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Herramientas de repuesto</h4><p>Gato, llave de rueda y rueda/kit de repuesto a bordo.</p></div></div>
+  </div>
+
+  <div class="subsection-title">Bajo el capó</div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🌡️</div><h3>Refrigerante</h3><p>Nivel en rango correcto en el depósito de expansión.</p></div>
+    <div class="card"><div class="card-icon">🔋</div><h3>Batería</h3><p>Terminales sin corrosión, cables bien conectados y en buen estado.</p></div>
+    <div class="card"><div class="card-icon">⛽</div><h3>Combustible y fusibles</h3><p>Sin fugas en líneas. Fusibles de repuesto disponibles en la caja.</p></div>
+  </div>
+
+  <hr/>
+  <div class="section-title">Ahorro de combustible</div>
+  <div class="two-col">
+    <div>
+      <div class="subsection-title">Hábitos de conducción</div>
+      <ul style="list-style:none;font-size:0.83rem;color:var(--muted)">
+        <li style="padding:0.28rem 0;border-bottom:1px solid var(--border)">— Acelera suave, evita arrancadas bruscas</li>
+        <li style="padding:0.28rem 0;border-bottom:1px solid var(--border)">— Mantén velocidad constante</li>
+        <li style="padding:0.28rem 0;border-bottom:1px solid var(--border)">— Cambia a marcha alta cuanto antes</li>
+        <li style="padding:0.28rem 0;border-bottom:1px solid var(--border)">— No dejes el motor en ralentí innecesariamente</li>
+        <li style="padding:0.28rem 0">— En autopista, velocidades moderadas ahorran mucho</li>
+      </ul>
+    </div>
+    <div>
+      <div class="subsection-title">Estado del vehículo</div>
+      <ul style="list-style:none;font-size:0.83rem;color:var(--muted)">
+        <li style="padding:0.28rem 0;border-bottom:1px solid var(--border)">— Presión correcta de neumáticos siempre</li>
+        <li style="padding:0.28rem 0;border-bottom:1px solid var(--border)">— No sobrecargar el vehículo</li>
+        <li style="padding:0.28rem 0;border-bottom:1px solid var(--border)">— Alineación de ruedas correcta</li>
+        <li style="padding:0.28rem 0;border-bottom:1px solid var(--border)">— Filtro de aire limpio, bujías en buen estado</li>
+        <li style="padding:0.28rem 0">— Mantenimientos periódicos en taller autorizado</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INTERIOR ═══ -->
+<section class="section" id="interior">
+  <div class="section-title">Función interior</div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🔑</div>
+      <h3>Llave inteligente</h3>
+      <ul>
+        <li>Entrada sin llave desde distancia efectiva</li>
+        <li>Mantén desbloqueo → bajan las 4 ventanas</li>
+        <li>Mantén bloqueo → suben las 4 ventanas</li>
+        <li>Arranque remoto <span class="badge badge-opt">opc.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚪</div>
+      <h3>Puertas y seguridad</h3>
+      <ul>
+        <li>Bloqueo central e interruptor manual</li>
+        <li>Bloqueo infantil trasero con llave o destornillador</li>
+        <li>Con bloqueo infantil: puertas traseras solo desde fuera</li>
+        <li>Nunca dejes niños/mascotas solos en calor con puertas cerradas</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🪟</div>
+      <h3>Ventanas eléctricas</h3>
+      <ul>
+        <li>Tira (subir) / presiona (bajar) el interruptor</li>
+        <li>Pulsación completa = movimiento automático</li>
+        <li>Protección anti-atasco integrada</li>
+        <li>Bloqueo ventanas pasajero desde conductor</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌤️</div>
+      <h3>Techo panorámico <span class="badge badge-opt">opc.</span></h3>
+      <ul>
+        <li>Control por interruptor, voz o mando</li>
+        <li>Parasol independiente del techo</li>
+        <li>Protección anti-atasco igual que ventanas</li>
+        <li>Control remoto desde fuera del vehículo</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎵</div>
+      <h3>Sistema de audio</h3>
+      <ul>
+        <li>Pantalla táctil con menú rápido</li>
+        <li>Reconocimiento de voz <span class="badge badge-opt">opc.</span></li>
+        <li>Conectividad telefónica Bluetooth</li>
+        <li>Ajuste local y de vehículo desde menú</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">❄️</div>
+      <h3>Climatizador</h3>
+      <ul>
+        <li>Modos calefacción y refrigeración</li>
+        <li>Control de flujo y salidas de aire</li>
+        <li>Enfriamiento caja reposabrazos <span class="badge badge-opt">opc.</span></li>
+        <li>Revisar filtro anualmente</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">📱</div>
+      <h3>Conectividad</h3>
+      <ul>
+        <li>USB frontal y trasero</li>
+        <li>Carga inalámbrica <span class="badge badge-opt">opc.</span></li>
+        <li>Toma de corriente 12V</li>
+        <li>HUD proyección parabrisas <span class="badge badge-opt">opc.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🪑</div>
+      <h3>Asientos</h3>
+      <ul>
+        <li>Regulación eléctrica delantera</li>
+        <li>Calefacción y ventilación <span class="badge badge-opt">opc.</span></li>
+        <li>Memoria de posición <span class="badge badge-opt">opc.</span></li>
+        <li>Sistemas ISOFIX para sillas infantiles</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🚗</div>
+      <h3>Portón trasero</h3>
+      <ul>
+        <li>Manual o eléctrico <span class="badge badge-opt">opc.</span></li>
+        <li>Apertura de emergencia desde interior</li>
+        <li>Tapa del tanque eléctrica</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert warning">
+    <span class="alert-icon">🚨</span>
+    <div><strong>Niños en el vehículo:</strong> Activa siempre el bloqueo infantil trasero. Jamás dejes niños o mascotas solos con puertas y ventanas cerradas en calor, aunque sea poco tiempo.</div>
+  </div>
+</section>
+
+<!-- ═══ CONDUCCIÓN ═══ -->
+<section class="section" id="conduccion">
+  <div class="section-title">Conducción del vehículo</div>
+
+  <div class="subsection-title">Arranque y apagado</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Pisa el freno</h4><p>Antes de pulsar ENGINE START STOP, mantén el pedal de freno pisado.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>ENGINE START STOP</h4><p>El motor arranca. Comprueba que no hay testigos de avería encendidos.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Para apagar</h4><p>Vehículo detenido → palanca en P → ENGINE START STOP a OFF → confirma EPB activo.</p></div></div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="subsection-title">Transmisión automática</div>
+      <table>
+        <tr><th>Posición</th><th>Uso</th></tr>
+        <tr><td>P</td><td>Aparcado — bloquea el eje</td></tr>
+        <tr><td>R</td><td>Marcha atrás</td></tr>
+        <tr><td>N</td><td>Punto muerto</td></tr>
+        <tr><td>D</td><td>Conducción normal</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="subsection-title">Tracción AWD <span class="badge badge-opt">opc.</span></div>
+      <ul style="list-style:none;font-size:0.83rem;color:var(--muted)">
+        <li style="padding:0.28rem 0;border-bottom:1px solid var(--border)">— Tracción inteligente en las 4 ruedas</li>
+        <li style="padding:0.28rem 0;border-bottom:1px solid var(--border)">— Modos de conducción seleccionables</li>
+        <li style="padding:0.28rem 0">— Adapta el par según tracción disponible</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="subsection-title">Frenos</div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🅿️</div><h3>Freno de estacionamiento eléctrico (EPB)</h3><p>Se activa automáticamente al apagar el motor. Suéltalo para arrancar. Principal sistema de seguridad en pendientes.</p></div>
+    <div class="card"><div class="card-icon">🔒</div><h3>Auto Hold</h3><p>Mantiene el freno al parar (semáforos, atascos). Se libera al acelerar. Muy útil en ciudad y pendientes.</p></div>
+    <div class="card"><div class="card-icon">🛑</div><h3>Servofreno</h3><p>Asiste el frenado. Si el motor está apagado, el servofreno NO funciona — necesitarás mucha más fuerza.</p></div>
+  </div>
+
+  <div class="alert caution">
+    <span class="alert-icon">⚠️</span>
+    <div><strong>Nunca apagues el motor mientras conduces:</strong> la dirección asistida (EPS) y el servofreno dejan de funcionar.</div>
+  </div>
+
+  <div class="subsection-title">Condiciones especiales</div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🌧️</div><h3>Lluvia y mojado</h3><ul><li>Reduce velocidad en mojado</li><li>Aumenta distancia de seguridad</li><li>Evita charcos profundos</li></ul></div>
+    <div class="card"><div class="card-icon">❄️</div><h3>Invierno y hielo</h3><ul><li>Neumáticos de invierno o cadenas</li><li>Conduce suave, frena con anticipación</li><li>Cadenas solo en neumáticos de tracción</li></ul></div>
+    <div class="card"><div class="card-icon">🏔️</div><h3>Pendientes / campo a través</h3><ul><li>Usa marchas bajas en bajadas</li><li>HDC activa el control de descenso</li><li>Reduce velocidad en terreno irregular</li></ul></div>
+  </div>
+
+  <div class="subsection-title">Estacionamiento correcto</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Para completamente</h4><p>Pisa el freno hasta que el vehículo esté inmóvil.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>EPB activo</h4><p>Confirma que el freno de estacionamiento eléctrico está puesto.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Palanca en P</h4><p>Bloquea el eje del vehículo.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Apaga y cierra</h4><p>ENGINE START STOP a OFF. Lleva siempre la llave al salir.</p></div></div>
+  </div>
+</section>
+
+<!-- ═══ ASISTENCIAS ═══ -->
+<section class="section" id="asistencias">
+  <div class="section-title">Sistemas de asistencia</div>
+
+  <div class="alert info">
+    <span class="alert-icon">💡</span>
+    <div>Muchos sistemas son <strong>opcionales según equipamiento</strong>. Consulta la ficha de tu vehículo para saber cuáles tienes instalados.</div>
+  </div>
+
+  <div class="cards">
+    <div class="card"><div class="card-icon">🚀</div><h3>Start/Stop automático</h3><p>Apaga el motor al parar y lo arranca al soltar el freno. Ahorra combustible en ciudad. Se puede desactivar.</p></div>
+    <div class="card"><div class="card-icon">📍</div><h3>SLA — Límite de velocidad</h3><p>Lee señales de velocidad y avisa si las superas. Puede actuar sobre el acelerador.</p></div>
+    <div class="card"><div class="card-icon">🚘</div><h3>ACC — Crucero adaptativo</h3><p>Mantiene velocidad y distancia de seguridad con el vehículo de delante de forma automática.</p></div>
+    <div class="card"><div class="card-icon">🚦</div><h3>TJA / ICA — Asistencia en atascos</h3><p>Sigue al vehículo de delante en retenciones a baja velocidad, frenando y acelerando solo.</p></div>
+    <div class="card"><div class="card-icon">⛰️</div><h3>HDC — Descenso de pendientes</h3><p>Controla la velocidad automáticamente en bajadas pronunciadas sin necesidad de pisar el freno.</p></div>
+    <div class="card">
+      <div class="card-icon">🛣️</div>
+      <h3>Asistencia de carril</h3>
+      <ul>
+        <li><strong>LDW</strong> — avisa si te sales del carril</li>
+        <li><strong>LDP</strong> — corrige la dirección activamente</li>
+        <li><strong>ELK</strong> — centrado activo en el carril</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">👁️</div>
+      <h3>BSD — Punto ciego</h3>
+      <ul>
+        <li>Detecta vehículos en ángulo muerto</li>
+        <li><strong>DOW</strong> — avisa al abrir la puerta</li>
+        <li><strong>RCTA/RCTB</strong> — tráfico cruzado trasero</li>
+        <li><strong>RCW</strong> — colisión trasera</li>
+      </ul>
+    </div>
+    <div class="card"><div class="card-icon">🛑</div><h3>AEB / FCW — Frenado de emergencia</h3><p>Frena automáticamente ante riesgo de colisión frontal. FCW avisa antes de actuar.</p></div>
+    <div class="card"><div class="card-icon">💨</div><h3>TPMS — Presión de neumáticos</h3><p>Monitoriza la presión en tiempo real. Si cae, se enciende el testigo. Infla hasta la presión correcta.</p></div>
+    <div class="card"><div class="card-icon">😴</div><h3>DMS — Monitor del conductor</h3><p>Detecta somnolencia o distracción y avisa para que pares a descansar.</p></div>
+    <div class="card">
+      <div class="card-icon">🅿️</div>
+      <h3>Asistencia al aparcamiento</h3>
+      <ul>
+        <li><strong>RVC</strong> — cámara trasera</li>
+        <li><strong>AVM</strong> — vista 360° <span class="badge badge-opt">opc.</span></li>
+        <li>Radar de aparcamiento <span class="badge badge-opt">opc.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">💥</div>
+      <h3>ESP / ABS / MCB</h3>
+      <ul>
+        <li><strong>ESP</strong> — control de estabilidad</li>
+        <li><strong>ABS</strong> — antibloqueo de frenos</li>
+        <li><strong>MCB</strong> — freno multicolisión</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert warning">
+    <span class="alert-icon">🚨</span>
+    <div><strong>Airbags (SRS):</strong> trabajan junto con el cinturón. <strong>Úsalo siempre.</strong> No instales sillas infantiles orientadas hacia atrás con el airbag del copiloto activado.</div>
+  </div>
+</section>
+
+<!-- ═══ EMERGENCIAS ═══ -->
+<section class="section" id="emergencias">
+  <div class="section-title">En caso de emergencia</div>
+
+  <div class="alert warning">
+    <span class="alert-icon">🚨</span>
+    <div>El vehículo tiene <strong>eCall</strong>: en un accidente grave llama automáticamente a emergencias con tu posición GPS. También puedes activarlo manualmente.</div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <div class="card-icon">🔺</div>
+      <h3>Kit básico de emergencia</h3>
+      <ul>
+        <li>Luces de peligro (cuatro intermitentes)</li>
+        <li>Chaleco reflectante — <em>ponte antes de salir del coche</em></li>
+        <li>Triángulos de advertencia</li>
+        <li>Herramientas de repuesto a bordo</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌡️</div>
+      <h3>Motor sobrecalentado</h3>
+      <div class="steps" style="margin-top:0.5rem">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><p>Para en lugar seguro. Apaga el motor.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><p>Espera a que se enfríe. Nunca abras el tapón del radiador en caliente.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><p>Comprueba nivel de refrigerante. Llama al taller.</p></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔋</div>
+      <h3>Batería agotada</h3>
+      <div class="steps" style="margin-top:0.5rem">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><p>Cables: rojo (+) a (+), negro (-) a masa del vehículo auxiliar.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><p>Arranca primero el vehículo auxiliar, luego el tuyo.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><p>Desconecta en orden inverso. Revisa batería en taller.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="subsection-title">Pinchazo — Kit sellante (sin rueda de repuesto)</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Para con seguridad</h4><p>Enciende luces de peligro. Chaleco puesto antes de salir del coche. Triángulos colocados.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Aplica el líquido sellante</h4><p>Sigue las instrucciones del kit. Infla hasta la presión correcta.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Conduce despacio al taller</h4><p>Máximo 80 km/h. No apto para pinchazos grandes.</p></div></div>
+  </div>
+
+  <div class="subsection-title">Pinchazo — Rueda de repuesto (si equipado)</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><h4>Terreno firme y plano</h4><p>EPB activo. Calzos si tienes.</p></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><h4>Afloja los pernos antes de levantar</h4><p>Gira en sentido antihorario.</p></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><h4>Gato en el punto correcto</h4><p>Consulta el manual para el punto de elevación.</p></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><h4>Monta la rueda. Aprieta en cruz</h4><p>En diagonal, no en círculo, para asentar bien el disco.</p></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-content"><h4>Comprueba presión y ve al taller</h4><p>La rueda de repuesto puede tener limitación de velocidad.</p></div></div>
+  </div>
+
+  <div class="subsection-title">Remolque y fusibles</div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🔗</div><h3>Remolque de emergencia</h3><p>Instala el ojal de remolque en el punto correspondiente (delantero o trasero). Conduce despacio con el motor arrancado si es posible para mantener dirección y frenos asistidos.</p></div>
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <h3>Fusibles</h3>
+      <div class="steps" style="margin-top:0.5rem">
+        <div class="step"><div class="step-num">1</div><div class="step-content"><p>Apaga el vehículo. Abre la caja de fusibles.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div class="step-content"><p>Extrae con el extractor. Si el filamento está roto, está quemado.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div class="step-content"><p>Usa siempre el mismo amperaje. Nunca uno de más.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MANTENIMIENTO ═══ -->
+<section class="section" id="mantenimiento">
+  <div class="section-title">Mantenimiento</div>
+
+  <div class="alert success">
+    <span class="alert-icon">✅</span>
+    <div>Usa siempre piezas OEM originales. Las modificaciones con piezas no originales pueden afectar la seguridad y la garantía. El taller autorizado conoce mejor tu vehículo.</div>
+  </div>
+
+  <div class="subsection-title">Revisiones que puedes hacer tú</div>
+  <table>
+    <tr><th>Elemento</th><th>Qué comprobar</th><th>Cuándo</th></tr>
+    <tr><td>Aceite del motor</td><td>Nivel con varilla, 5 min tras apagar en terreno plano</td><td>Mensual</td></tr>
+    <tr><td>Refrigerante</td><td>Nivel entre mín. y máx. en depósito de expansión</td><td>Mensual</td></tr>
+    <tr><td>Líquido de frenos</td><td>Nivel en depósito del servofreno</td><td>Mensual</td></tr>
+    <tr><td>Neumáticos</td><td>Presión (en frío) + desgaste + estado visual</td><td>Mensual</td></tr>
+    <tr><td>Batería</td><td>Terminales sin corrosión, bien fijada</td><td>Periódica</td></tr>
+    <tr><td>Escobillas limpiaparabrisas</td><td>Sin rayaduras ni saltos, depósito lleno</td><td>6 meses</td></tr>
+    <tr><td>Filtro climatizador</td><td>Sustituir si está sucio</td><td>Anual</td></tr>
+    <tr><td>Líquido lavaparabrisas</td><td>Rellenar con agua + aditivo anticongelante</td><td>Al bajar</td></tr>
+  </table>
+
+  <div class="subsection-title">Neumáticos</div>
+  <div class="cards">
+    <div class="card"><div class="card-icon">🔄</div><h3>Rotación</h3><p>Rota los neumáticos periódicamente para igualar el desgaste y alargar su vida útil.</p></div>
+    <div class="card"><div class="card-icon">📐</div><h3>Alineación y equilibrado</h3><p>Necesario tras golpe en bordillo o irregularidad notable. Una mala alineación aumenta consumo y desgaste.</p></div>
+    <div class="card"><div class="card-icon">📊</div><h3>Presión correcta</h3><p>La presión exacta está en la etiqueta de la jamba de la puerta del conductor. Comprueba siempre en frío.</p></div>
+  </div>
+
+  <div class="alert info">
+    <span class="alert-icon">📅</span>
+    <div>Consulta la <strong>sección 7-3</strong> del manual para el programa de mantenimiento completo con los intervalos exactos por kilómetros y tiempo. El primer mantenimiento tiene instrucciones específicas.</div>
+  </div>
+</section>
+
+<!-- ═══ SPECS ═══ -->
+<section class="section" id="specs">
+  <div class="section-title">Especificaciones técnicas</div>
+
+  <div class="two-col">
+    <div>
+      <div class="subsection-title">Identificación del vehículo (VIN)</div>
+      <div class="card" style="margin-bottom:1rem">
+        <div class="card-icon">🪪</div>
+        <h3>Dónde encontrar el VIN</h3>
+        <ul>
+          <li>Etiqueta en jamba de puerta</li>
+          <li>Número de motor en el bloque</li>
+          <li>Documentación del vehículo</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="subsection-title">Motor</div>
+      <table>
+        <tr><th>Dato</th><th>Valor</th></tr>
+        <tr><td>Relación de compresión</td><td>9,9 : 1</td></tr>
+        <tr><td>RPM máximas</td><td>~6.000 r/min</td></tr>
+        <tr><td>Transmisión</td><td>Automática</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="subsection-title">Sistemas principales</div>
+  <table>
+    <tr><th>Sistema</th><th>Detalle</th></tr>
+    <tr><td>Dirección</td><td>Asistida eléctrica (EPS)</td></tr>
+    <tr><td>Frenos</td><td>ABS + ESP + EPB eléctrico + Auto Hold</td></tr>
+    <tr><td>Suspensión</td><td>Ver sección 8-2 del manual</td></tr>
+    <tr><td>Combustible</td><td>Ver etiqueta del vehículo</td></tr>
+    <tr><td>Rueda / neumático</td><td>Ver etiqueta jamba de puerta</td></tr>
+    <tr><td>Batería</td><td>Especificaciones en sección 8-2</td></tr>
+    <tr><td>Bombillas</td><td>Especificaciones en sección 8-2</td></tr>
+  </table>
+
+  <div class="alert info" style="margin-top:1.5rem">
+    <span class="alert-icon">📏</span>
+    <div>Dimensiones completas, peso, carga máxima y alineación de ruedas en la <strong>sección 8-2</strong> del manual original. Conserva el manual en el vehículo para futuras consultas y para el próximo propietario.</div>
+  </div>
+
+  <div class="subsection-title">Contacto</div>
+  <div class="card">
+    <div class="card-icon">📞</div>
+    <h3>EBRO SUV, S.L.</h3>
+    <p>Para dudas, garantía o asistencia técnica, contacta con tu concesionario autorizado o consulta la sección "Contacta con Nosotros" al final del manual original.</p>
+  </div>
+</section>
+
+<div style="height:4rem"></div>
+
+<script>
+  // ── Scroll progress bar
+  const bar = document.getElementById('progress-bar');
+  function updateProgress() {
+    const scrolled = window.scrollY;
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = total > 0 ? (scrolled / total * 100) + '%' : '0%';
+  }
+
+  // ── Active nav link via IntersectionObserver
+  const sections = document.querySelectorAll('.section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(a => a.classList.remove('active'));
+        const link = document.querySelector('.nav-links a[href="#' + entry.target.id + '"]');
+        if (link) {
+          link.classList.add('active');
+          // Scroll nav so active link is visible
+          link.scrollIntoView({ inline: 'nearest', block: 'nearest' });
+        }
+      }
+    });
+  }, {
+    rootMargin: '-52px 0px -60% 0px',
+    threshold: 0
+  });
+
+  sections.forEach(s => observer.observe(s));
+
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+</script>
+
+</body>
+</html>
